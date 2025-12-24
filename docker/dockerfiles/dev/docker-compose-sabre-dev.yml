@@ -1,0 +1,46 @@
+version: '2'
+
+services:
+
+  redis:
+    extends:
+      file: ../docker-compose-commons.yml
+      service: redis
+
+  rabbitmq:
+    extends:
+      file: ../docker-compose-commons.yml
+      service: rabbitmq
+
+  mongo:
+    extends:
+      file: ../docker-compose-commons.yml
+      service: mongo
+
+  elasticsearch:
+    extends:
+      file: ../docker-compose-commons.yml
+      service: elasticsearch
+
+  sabre:
+    extends:
+      file: ../docker-compose-commons.yml
+      service: sabre
+    image: linagora/esn-sabre-dev
+    build:
+      context: ${ESN_SABRE_PATH}
+      dockerfile: Dockerfile.dev
+    links:
+      - mongo
+    environment:
+      - ESN_MONGO_DBNAME=esn
+      - ESN_HOST=${ESN_HOST}
+      - SABRE_ENV=dev
+    volumes:
+      - ${ESN_SABRE_PATH}:/var/www/
+      - ${ESN_SABRE_PATH}/config/20-xdebug.ini:/etc/php/7.0/fpm/conf.d/20-xdebug.ini
+
+  james:
+    extends:
+      file: ../docker-compose-commons.yml
+      service: james

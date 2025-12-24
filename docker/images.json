@@ -1,0 +1,10 @@
+{
+  "elasticsearch": "docker.elastic.co/elasticsearch/elasticsearch:6.3.2",
+  "james": "linagora/james-memory",
+  "mongodb": "mongo:3.2",
+  "redis": "redis:latest",
+  "rabbitmq": "rabbitmq:3.6.5-management",
+  "sabre": "linagora/esn-sabre",
+  "esn": "linagora/esn",
+  "esn_base": "linagora/esn-base"
+}

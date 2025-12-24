@@ -1,0 +1,12 @@
+{
+  "dailydigest": {
+    "active": false,
+    "expression": "00 00 03 * * 1-5",
+    "description": "Daily Digest fires every weekday at 3:00 AM"
+  },
+  "contactsync": {
+    "active": true,
+    "expression": "00 00 03 * * *",
+    "description": "Contact Synchronization fires every day at 3:00 AM"
+  }
+}
